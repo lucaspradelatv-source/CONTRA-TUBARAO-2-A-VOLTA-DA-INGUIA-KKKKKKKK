@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>VOTE CONTRA O TUBARÃO</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:sans-serif;
+  background:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  flex-direction:column;
+  text-align:center;
+}
+
+.container{
+  display:flex;
+  align-items:center;
+  gap:40px;
+}
+
+img{
+  width:250px;
+  transition:0.3s;
+}
+
+.shark.sad{
+  filter:grayscale(100%) brightness(0.6);
+  transform:rotate(-5deg);
+}
+
+.eel.glow{
+  box-shadow:0 0 40px cyan;
+  transform:scale(1.1);
+}
+
+button{
+  margin-top:20px;
+  padding:15px 40px;
+  font-size:20px;
+  cursor:pointer;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+.shake{
+  animation:shake 0.4s;
+}
+
+@keyframes shake{
+  0%{transform:translate(0)}
+  25%{transform:translate(5px)}
+  50%{transform:translate(-5px)}
+  75%{transform:translate(5px)}
+  100%{transform:translate(0)}
+}
+
+.progress{
+  width:300px;
+  height:20px;
+  border:2px solid black;
+  margin-top:10px;
+  position:relative;
+}
+
+.progress-bar{
+  height:100%;
+  width:99%;
+  background:red;
+  transition:0.5s;
+}
+
+#message{
+  margin-top:15px;
+  font-size:18px;
+  height:24px;
+}
+
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  background:green;
+  animation:fall 1s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(600px) rotate(360deg);
+    opacity:0;
+  }
+}
+
+.flash{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:yellow;
+  opacity:0.5;
+  animation:flash 0.3s;
+}
+
+@keyframes flash{
+  from{opacity:0.8}
+  to{opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<h1>VOTE CONTRA O TUBARÃO!</h1>
+
+<div class="container">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/5/56/White_shark.jpg" class="shark" id="shark">
+  
+  <div>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/Electric_eel.jpg" class="eel" id="eel">
+    <p>535 votos contra o tubarão</p>
+
+    <div class="progress">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <button onclick="votar()">VOTAR</button>
+    <div id="message"></div>
+  </div>
+</div>
+
+<audio id="eagle" src="https://www.myinstants.com/media/sounds/eagle-sound.mp3"></audio>
+
+<script>
+let votos = 535;
+
+const mensagens = [
+  "mais um contra o sistema do tubarão",
+  "a enguia agradece",
+  "a águia aprovou 🇺🇸",
+  "choque aplicado com sucesso",
+  "tubarão enfraquecido",
+  "democracia elétrica venceu"
+];
+
+function votar(){
+
+  votos++;
+
+  document.querySelector("p").innerText = votos + " votos contra o tubarão";
+
+  // anima contador (barra)
+  let odio = Math.min(100, 99 + (votos-535)*0.2);
+  document.getElementById("bar").style.width = odio + "%";
+
+  // som da águia
+  let audio = document.getElementById("eagle");
+  audio.volume = 1;
+  audio.currentTime = 0;
+  audio.play();
+
+  // tubarão triste
+  document.getElementById("shark").classList.add("sad");
+
+  // enguia elétrica
+  const eel = document.getElementById("eel");
+  eel.classList.add("glow");
+  setTimeout(()=>eel.classList.remove("glow"),500);
+
+  // tela tremendo
+  document.body.classList.add("shake");
+  setTimeout(()=>document.body.classList.remove("shake"),400);
+
+  // mensagem aleatória
+  document.getElementById("message").innerText =
+    mensagens[Math.floor(Math.random()*mensagens.length)];
+
+  // confete
+  for(let i=0;i<20;i++){
+    let c = document.createElement("div");
+    c.className="confetti";
+    c.style.left = Math.random()*window.innerWidth+"px";
+    c.style.background = ["green","yellow","blue"][Math.floor(Math.random()*3)];
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),1000);
+  }
+
+  // raio flash
+  let f = document.createElement("div");
+  f.className="flash";
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),300);
+
+  // easter eggs
+  if(votos==540){
+    alert("TUBARÃO CANCELADO");
+  }
+  if(votos==550){
+    document.body.style.background="lightblue";
+  }
+  if(votos==666){
+    alert("CHEFE FINAL TUBARÃO DESBLOQUEADO 👹");
+  }
+}
+
+// mensagem automática se não votar
+setInterval(()=>{
+  document.getElementById("message").innerText="O tubarão está ganhando...";
+},5000);
+</script>
+
+</body>
+</html>
